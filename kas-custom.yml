@@ -1,0 +1,24 @@
+header:
+  # kas version
+  version: 14
+  # Include the raspberrypi bsp configuration
+  includes:
+    - kas-base.yml
+
+# Set the target machine for the build
+machine: raspberrypi0-2w
+distro: poky
+target:
+  - core-image-base
+local_conf_header:
+  systemd: |
+    DISTRO_FEATURES:append = " systemd"
+    VIRTUAL-RUNTIME_init_manager = "systemd"
+    VIRTUAL-RUNTIME_initscripts = ""
+
+repos:
+  # Make kas aware of our local custom layer
+  meta-custom:
+    # This is a local repository, so we only need to provide the path.
+    # The path is relative to this kas file.
+    path: "layers/meta-custom"

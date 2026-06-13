@@ -1,0 +1,6 @@
+build/
+cache/
+layers/*
+!layers/meta-custom/
+
+.kas_shell_history
